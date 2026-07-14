@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="ir.cron" id="ir_cron_shopify_sync_orders">
+            <field name="active" eval="True"/>
+            <field name="name">Shopify Sync Orders</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">minutes</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="model_shopify_instance"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_orders()</field>
+        </record>
+
+        <record model="ir.cron" id="ir_cron_shopify_sync_odoo_products">
+            <field name="active" eval="True"/>
+            <field name="name">Shopify Sync Odoo Products</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">minutes</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="model_id" ref="model_shopify_instance"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_sync_odoo_products()</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="shopify_instance_tree" model="ir.ui.view">
+            <field name="name">shopify.instance.tree</field>
+            <field name="model">shopify.instance</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="state"/>
+                    <field name="shop_domain"/>
+                    <field name="last_shopify_order_sync_date"/>
+                    <field name="last_odoo_sync_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="shopify_instance_form" model="ir.ui.view">
+            <field name="name">shopify.instance.form</field>
+            <field name="model">shopify.instance</field>
+            <field name="arch" type="xml">
+                <form string="Shopify Instance">
+                    <header>
+                        <button name="action_start" string="Start" type="object" class="btn-primary"/>
+                        <button name="action_stop" string="Stop" type="object"/>
+                        <button name="action_shopify_connect" string="Connect to Shopify" type="object" class="btn-secondary"
+                                invisible="shopify_connected"/>
+                        <button name="action_test_connection" string="Test Connection" type="object"
+                                invisible="not shopify_connected"/>
+                        <button name="action_getorders" string="Sync Orders" type="object"/>
+                        <button name="action_sync_odoo_products" string="Sync Odoo Products" type="object"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <notebook>
+                            <page string="Configuration">
+                                <group>
+                                    <group>
+                                        <field name="shopify_connected" invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="shop_domain"/>
+                                        <field name="api_version"/>
+                                        <field name="api_base_url"/>
+                                        <field name="access_token" password="True" groups="base.group_system"/>
+                                        <field name="location_id"/>
+                                        <field name="default_salesperson_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="sync_orders"/>
+                                        <field name="sync_odoo_products"/>
+                                        <field name="sync_stock"/>
+                                        <field name="page_orders_num"/>
+                                        <field name="last_shopify_order_sync_date"/>
+                                        <field name="last_odoo_sync_date"/>
+                                    </group>
+                                </group>
+                                <group string="OAuth (optional)" groups="base.group_system">
+                                    <group>
+                                        <field name="oauth_client_id"/>
+                                        <field name="oauth_client_secret" password="True"/>
+                                        <field name="oauth_scopes"/>
+                                    </group>
+                                    <group>
+                                        <field name="oauth_callback_url" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Webhooks">
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_shopify_instance" model="ir.actions.act_window">
+            <field name="name">Shopify</field>
+            <field name="res_model">shopify.instance</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_shopify_root" name="Shopify" sequence="60" groups="base.group_system"/>
+        <menuitem id="menu_shopify_instance" name="Instances" parent="menu_shopify_root" action="action_shopify_instance" groups="base.group_system"/>
+    </data>
+</odoo>

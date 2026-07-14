@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shopify_instance_admin,access.shopify.instance.admin,model_shopify_instance,base.group_system,1,1,1,1
+access_shopify_instance_webhook_admin,access.shopify.instance.webhook.admin,model_shopify_instance_webhook,base.group_system,1,1,1,1
+access_shopify_instance_user,access.shopify.instance.user,model_shopify_instance,base.group_user,1,0,0,0
+access_shopify_instance_webhook_user,access.shopify.instance.webhook.user,model_shopify_instance_webhook,base.group_user,1,1,0,0

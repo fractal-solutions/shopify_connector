@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="shopify_product_template_form_view" model="ir.ui.view">
+            <field name="name">shopify.product.template.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="button_sync_product_to_shopify"
+                            string="Sync to Shopify"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-cloud-upload"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Shopify" name="shopify">
+                        <group>
+                            <group string="Shopify">
+                                <field name="shopify_instance_id"/>
+                                <field name="shopify_product_id" readonly="1"/>
+                                <field name="website_name"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>            </field>
+        </record>
+
+        <record id="shopify_product_product_form_view" model="ir.ui.view">
+            <field name="name">shopify.product.product.form</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet//group" position="inside">
+                    <group string="Shopify">
+                        <field name="shopify_variant_id" readonly="1"/>
+                        <field name="shopify_inventory_item_id" readonly="1"/>
+                        <field name="odoo_available_on_shopify"/>
+                    </group>
+                </xpath>            </field>
+        </record>
+    
+        <record id="shopify_product_product_tree_view" model="ir.ui.view">
+            <field name="name">shopify.product.product.tree</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_product_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list/field[@name='default_code']" position="after">
+                    <field name="shopify_variant_id"/>
+                    <field name="shopify_inventory_item_id"/>
+                </xpath>            </field>
+        </record>
+
+    </data>
+</odoo>

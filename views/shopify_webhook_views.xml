@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View for Webhooks List -->
+        <record id="shopify_instance_webhook_tree" model="ir.ui.view">
+            <field name="name">shopify.instance.webhook.tree</field>
+            <field name="model">shopify.instance.webhook</field>
+            <field name="arch" type="xml">
+                <list string="Shopify Webhooks">
+                    <field name="name"/>
+                    <field name="shopify_instance_id"/>
+                    <field name="event_type"/>
+                    <field name="url" groups="base.group_system"/>
+                    <field name="enabled"/>
+                    <field name="last_event"/>
+                    <field name="last_sent_at"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View for Webhook Details -->
+        <record id="shopify_instance_webhook_form" model="ir.ui.view">
+            <field name="name">shopify.instance.webhook.form</field>
+            <field name="model">shopify.instance.webhook</field>
+            <field name="arch" type="xml">
+                <form string="Shopify Webhook">
+                    <header>
+                        <button name="action_test_webhook" type="object" string="Test Webhook" class="btn-primary"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="e.g., External API Fulfillment"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="shopify_instance_id" required="1"/>
+                                <field name="event_type" required="1"/>
+                                <field name="enabled"/>
+                            </group>
+                            <group>
+                                <field name="timeout"/>
+                            </group>
+                        </group>
+                        <group string="Configuration" name="configuration">
+                            <field name="url" required="1" groups="base.group_system"/>
+                            <field name="secret" password="True" groups="base.group_system"/>
+                        </group>
+                        <group string="Description" name="description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                        <group string="Status" name="status">
+                            <group>
+                                <field name="success_count" readonly="1"/>
+                                <field name="error_count" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="last_event" readonly="1"/>
+                                <field name="last_sent_at" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Last Error" name="last_error" invisible="not last_error">
+                            <field name="last_error" nolabel="1" readonly="1"/>
+                        </group>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View for Webhooks -->
+        <record id="shopify_instance_webhook_search" model="ir.ui.view">
+            <field name="name">shopify.instance.webhook.search</field>
+            <field name="model">shopify.instance.webhook</field>
+            <field name="arch" type="xml">
+                <search string="Search Shopify Webhooks">
+                    <field name="name" string="Name"/>
+                    <field name="shopify_instance_id"/>
+                    <field name="event_type"/>
+                    <filter name="enabled_filter" string="Enabled" domain="[('enabled', '=', True)]"/>
+                    <filter name="disabled_filter" string="Disabled" domain="[('enabled', '=', False)]"/>
+                    <filter name="with_errors" string="With Errors" domain="[('error_count', '>', 0)]"/>
+                    <separator/>
+                    <filter name="filter_delivery_done" string="Delivery Done" domain="[('event_type', '=', 'delivery_done')]"/>
+                    <filter name="filter_delivery_cancelled" string="Delivery Cancelled" domain="[('event_type', '=', 'delivery_cancelled')]"/>
+                    <filter name="filter_tracking_updated" string="Tracking Updated" domain="[('event_type', '=', 'tracking_updated')]"/>
+                    <separator/>
+                    <filter name="group_by_instance" string="Instance" context="{'group_by': 'shopify_instance_id'}"/>
+                    <filter name="group_by_event" string="Event Type" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_by_enabled" string="Status" context="{'group_by': 'enabled'}"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action for Webhooks List -->
+        <record id="shopify_instance_webhook_action" model="ir.actions.act_window">
+            <field name="name">Shopify Webhooks</field>
+            <field name="res_model">shopify.instance.webhook</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="shopify_instance_webhook_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No webhooks configured yet.
+                </p>
+                <p>
+                    Create a webhook to send fulfillment events to external systems like Slack, Make, or custom APIs.
+                </p>
+            </field>
+        </record>
+
+        <!-- Menu Item for Webhooks -->
+        <menuitem id="menu_shopify_webhook"
+                  name="Webhooks"
+                  parent="shopify_connector.menu_shopify_root"
+                  action="shopify_instance_webhook_action"
+                  sequence="20"/>
+
+
+        <!-- Add Webhooks One2many to ShopifyInstance Form -->
+        <record id="shopify_instance_form_extended" model="ir.ui.view">
+            <field name="name">shopify.instance.form.extended</field>
+            <field name="model">shopify.instance</field>
+            <field name="inherit_id" ref="shopify_connector.shopify_instance_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Webhooks">
+                        <group col="1">
+                            <separator string="Webhook Delivery Targets"/>
+                            <field name="webhook_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="event_type"/>
+                                    <field name="url" groups="base.group_system"/>
+                                    <field name="secret" password="True" groups="base.group_system"/>
+                                    <field name="enabled"/>
+                                    <button name="action_test_webhook" type="object" string="Test" icon="fa-bug" groups="base.group_system"/>
+                                    <field name="last_event"/>
+                                    <field name="success_count"/>
+                                    <field name="error_count"/>
+                                </list>
+                            </field>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>
